@@ -1,0 +1,13 @@
+====================================================================
+password: correct horse battery staple
+====================================================================
+The first prompt. It can run to as many lines as it needs.
+
+Blank lines inside a prompt are kept; the three blank lines at its end are dropped.
+
+
+
+====================================================================
+password: a different long passphrase
+====================================================================
+The second prompt.

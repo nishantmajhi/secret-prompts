@@ -1,0 +1,2 @@
+# Vendored exactly as published; a test compares it byte for byte.
+vendor/** -text

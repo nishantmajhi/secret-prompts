@@ -1,0 +1,14 @@
+{
+  "name": "secret-prompts",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "description": "Prompts behind passwords, encrypted with Argon2id and AES-GCM. The page has no build step; npm is only for encrypting the prompts and for the tests.",
+  "scripts": {
+    "build": "node build-vault.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:browser": "node tests/browser/run.js"
+  },
+  "devDependencies": {
+    "hash-wasm": "4.12.0"
+  }
+}

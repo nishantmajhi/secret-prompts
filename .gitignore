@@ -1,0 +1,5 @@
+# The passwords and prompts in plain text. vault.js is the published form.
+prompts.txt
+*.local.txt
+
+node_modules/

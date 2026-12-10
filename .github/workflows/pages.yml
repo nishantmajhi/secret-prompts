@@ -1,0 +1,40 @@
+name: pages
+
+# Publishes the page as a GitHub Pages project site:
+# https://nishantmajhi.github.io/secret-prompts/
+# There is no build step: vault.js is committed already encrypted, and
+# prompts.txt is git-ignored, so it is never in the checkout. Only the
+# files the page serves are uploaded.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the site
+        run: |
+          mkdir _site
+          cp -r index.html secret.js vault.js favicon.ico fonts vendor robots.txt LICENSE _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
